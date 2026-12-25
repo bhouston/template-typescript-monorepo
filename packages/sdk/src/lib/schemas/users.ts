@@ -14,13 +14,11 @@ export type User = z.infer<typeof userSchema>;
 
 export const listUsersSortFields = ['id', 'name', 'createdAt'] as const;
 
-export const listUsersQuerySchema = paginationOptionalSchema
-  .merge(createSortingOptionalSchema(listUsersSortFields))
-  .merge(
-    z.strictObject({
-      searchText: z.string().max(256).optional(),
-    }),
-  );
+export const listUsersQuerySchema = z.strictObject({
+  ...paginationOptionalSchema.shape,
+  ...createSortingOptionalSchema(listUsersSortFields).shape,
+  searchText: z.string().max(256).optional(),
+});
 
 export type ListUserQuery = z.infer<typeof listUsersQuerySchema>;
 

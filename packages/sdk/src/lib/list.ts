@@ -1,6 +1,6 @@
 import * as z from 'zod';
 
-export const listResultSchema = <T extends z.ZodTypeAny>(item: T) =>
+export const listResultSchema = <T extends z.ZodType>(item: T) =>
   z.strictObject({
     rows: z.array(item),
     rowCount: z.int().min(0),
