@@ -59,5 +59,5 @@ export const createAnonymousClient = ({ host }: CreateAnonymousClientParams): Ap
  * @param data - The raw response data to parse
  * @returns The parsed or type-asserted data matching the schema's inferred type
  */
-export const parseResult = <T extends z.ZodTypeAny>(_client: ApiClient, schema: T, data: unknown): z.infer<T> =>
+export const parseResult = <T extends z.ZodType>(_client: ApiClient, schema: T, data: unknown): z.infer<T> =>
   schema.parse(data);
