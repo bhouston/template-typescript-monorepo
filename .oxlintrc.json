@@ -5,20 +5,57 @@
     "correctness": "error",
     "suspicious": "warn"
   },
-  "plugins": ["eslint", "typescript", "oxc", "unicorn", "react", "jsx-a11y"],
+  "plugins": ["eslint", "typescript", "oxc", "unicorn", "react", "jsx-a11y", "import"],
   "rules": {
+    "eslint/eqeqeq": "error",
+    "eslint/no-param-reassign": "error",
     "eslint/no-underscore-dangle": "off",
     "eslint/no-unused-private-class-members": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "import/no-named-as-default": "off",
+    "import/no-unassigned-import": "off",
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off",
     "react/rules-of-hooks": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-deprecated": "error",
     "typescript/no-explicit-any": "error",
-    "unicorn/no-new-array": "error"
+    "typescript/no-misused-promises": [
+      "error",
+      {
+        "checksVoidReturn": {
+          "attributes": false
+        }
+      }
+    ],
+    "typescript/no-unnecessary-condition": [
+      "error",
+      {
+        "allowConstantLoopConditions": true
+      }
+    ],
+    "typescript/prefer-nullish-coalescing": [
+      "error",
+      {
+        "ignorePrimitives": {
+          "string": true
+        }
+      }
+    ],
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      {
+        "considerDefaultExhaustiveForUnions": true
+      }
+    ],
+    "unicorn/no-new-array": "error",
+    "unicorn/prefer-node-protocol": "error"
   },
   "overrides": [
     {
       "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx", "**/test/**", "**/tests/**"],
-      "plugins": ["eslint", "typescript", "oxc", "unicorn", "react", "jsx-a11y", "vitest"]
+      "plugins": ["eslint", "typescript", "oxc", "unicorn", "react", "jsx-a11y", "import", "vitest"]
     }
   ],
   "options": {
